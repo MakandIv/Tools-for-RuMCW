@@ -52,7 +52,7 @@ def get_en_us(jar_file):
         with jar_file.open("assets/minecraft/lang/en_us.json", "r") as f:
             return json.load(f)
     # Проверяем .lang варианты
-    for candidate in ["assets/minecraft/lang/en_US.lang", "assets/minecraft/lang/en_us.lang"]:
+    for candidate in ["assets/minecraft/lang/en_US.lang", "assets/minecraft/lang/en_us.lang", "lang/en_US.lang"]:
         if candidate in jar_file.namelist():
             with jar_file.open(candidate, "r") as f:
                 raw = f.read().decode("utf-8")
@@ -236,7 +236,6 @@ def main():
         except Exception as e:
             print(f"  ОШИБКА: {e}")
 
-    con.commit()
     con.close()
     print(f"\nСбор завершён. Новых строк: {total_inserted}. Пропущено версий: {skipped_versions}")
 
